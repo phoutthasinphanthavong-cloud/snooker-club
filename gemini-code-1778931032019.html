@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Snooker Club - ຄລັບສະນຸກເກີລະດັບພຣີມ່ຽມ</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Lao', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 🟢 ໂທນສີຮ້ານ: ດຳ, ເທົາ, ແລະ ຂຽວສະນຸກເກີ */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --primary-color: #2ed573; /* ສີຂຽວໂຕ້ສະນຸກ */
+            --text-color: #ffffff;
+            --text-muted: #a4b0be;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #2f3542;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000') no-repeat center center/cover;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 4px 10px rgba(46, 213, 115, 0.3);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            max-width: 600px;
+            color: var(--text-muted);
+        }
+
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(46, 213, 115, 0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background-color: #26af5f;
+            box-shadow: 0 6px 25px rgba(46, 213, 115, 0.6);
+        }
+
+        /* --- Table Rates Section --- */
+        .rates-section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        .rates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .rate-card {
+            background-color: var(--card-bg);
+            border: 1px solid #2f3542;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .rate-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 15px 0 25px 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .features-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-list i {
+            color: var(--primary-color);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #2f3542;
+            padding-top: 20px;
+        }
+
+        .price-tag {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .price-tag span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .book-btn {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .book-btn:hover {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            background-color: #0b0b0b;
+            border-top: 1px solid #2f3542;
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+            text-align: left;
+        }
+
+        .info-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .info-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: #57606f;
+            border-top: 1px solid #2f3542;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo"><i class="fa-solid fa-circle"></i> VIP SNOOKER</a>
+            <ul class="nav-links">
+                <li><a href="#">ໜ້າທຳອິດ</a></li>
+                <li><a href="#rates">ລາຄາໂຕະ</a></li>
+                <li><a href="#contact">ຕິດຕໍ່ເຮົາ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>ປະສົບການແທງສະນຸກເກີ ລະດັບ VIP</h1>
+        <p>ຄລັບສະນຸກເກີທີ່ດີທີ່ສຸດ ໂຕະມາດຕະຖານແຂ່ງຂັນລະດັບສາກົນ ແອເຢັນສະບາຍ ພ້ອມບໍລິການອາຫານ ແລະ ເຄື່ອງດື່ມຄົບວົງຈອນ.</p>
+        <a href="#rates" class="cta-btn"><i class="fa-solid fa-calendar-days"></i> ຈອງໂຕະອອນລາຍ</a>
+    </section>
+
+    <section class="rates-section" id="rates">
+        <h2 class="section-title">ອັດຕາຄ່າບໍລິການໂຕະສະນຸກເກີ</h2>
+        
+        <div class="rates-grid">
+            <div class="rate-card">
+                <img src="https://images.unsplash.com/photo-1511193311914-0346f16efe90?q=80&w=600" alt="Standard Table" class="card-img">
+                <div class="card-body">
+                    <h3>ໂຕະ Standard Class</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">ໂຕະມາດຕະຖານ ຜ້າສັກກະລາດເກຣດເອ ເໝາະສຳລັບການຫຼິ້ນມ່ວນຊັນກັບໝູ່ເພື່ອນ.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> ໂຕະຂະໜາດມາດຕະຖານ</li>
+                        <li><i class="fa-solid fa-check"></i> ໄມ້ຄິວຄຸນນະພາບດີ</li>
+                        <li><i class="fa-solid fa-check"></i> ລະບົບແອເຢັນສະບາຍ</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="price-tag">35,000 ກີບ <span>/ ຊົ່ວໂມງ</span></div>
+                        <a href="https://wa.me/85620XXXXXXXX?text=ຢາກຈອງໂຕະສະນຸກເກີແບບ_Standard" target="_blank" class="book-btn">ຈອງເລີຍ</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rate-card" style="border-color: #ffa502;"> <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600" alt="VIP Table" class="card-img">
+                <div class="card-body">
+                    <h3>ໂຕະ VIP Room <span style="background: #ffa502; color: #000; font-size: 12px; padding: 2px 8px; border-radius: 10px; font-weight: bold; margin-left: 5px;">POPULAR</span></h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">ຫ້ອງສ່ວນຕົວ VIP ໂຕະລະດັບແຂ່ງຂັນ ຜ້າຫຼຽນທອງ ພ້ອມໂຊຟານັ່ງເຊຍແບບສ່ວນຕົວ.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> ຫ້ອງສ່ວນຕົວ (Private Room)</li>
+                        <li><i class="fa-solid fa-check"></i> ໂຕະ ແລະ ໝາກສະນຸກເກີ ເກຣດແຂ່ງຂັນ</li>
+                        <li><i class="fa-solid fa-check"></i> ມີ Smart TV & ໂຊຟາ VIP</li>
+                        <li><i class="fa-solid fa-check"></i> ບໍລິການຜູ້ຊ່ວຍມາກຄະແນນ (Marker)</li>
+                    </ul>
+                    <div class="card-footer">
+                        <div class="price-tag" style="color: #ffa502;">60,000 ກີບ <span>/ ຊົ່ວໂມງ</span></div>
+                        <a href="https://wa.me/85620XXXXXXXX?text=ຢາກຈອງຫ້ອງສະນຸກເກີ_VIP" target="_blank" class="book-btn" style="border-color: #ffa502; color: #ffa502;">ຈອງເລີຍ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="info-grid">
+            <div class="info-box">
+                <h4>VIP SNOOKER CLUB</h4>
+                <p>ຄລັບສະນຸກເກີທີ່ຕອບໂຈດທຸກຄວາມຕ້ອງການຂອງນັກກິລາ ແລະ ຜູ້ທີ່ມັກຮັກໃນກິລາສະນຸກເກີ ມາຮ່ວມສ້າງມິດຕະພາບ ແລະ ປະຕິຫານແມັດຊ໌ດີໆ ໄດ້ທີ່ນີ້.</p>
+            </div>
+            <div class="info-box">
+                <h4>ເວລາເປີດ-ປິດ</h4>
+                <p><i class="fa-regular fa-clock"></i> ວັນຈັນ - ວັນອາທິດ</p>
+                <p>ເປີດບໍລິການ: 11:00 ໂມງ - 24:00 ໂມງ</p>
+            </div>
+            <div class="info-box">
+                <h4>ສະຖານທີ່ & ການຕິດຕໍ່</h4>
+                <p><i class="fa-solid fa-location-dot"></i> ບ້ານ phonxay, ເມືອງໄຊເສດຖາ, ນະຄອນຫຼວງວຽງຈັນ</p>
+                <p><i class="fa-solid fa-phone"></i> ໂທ: 020 XX XXX XXX</p>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://wa.me/85620XXXXXXXX" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 VIP Snooker Club. All Rights Reserved. Designed for Portfolio.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
